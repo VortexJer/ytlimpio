@@ -12,6 +12,11 @@
 
 > **In English:** YouTube on the iPhone without ads or Shorts. A small app around the mobile site, built in the cloud by GitHub Actions, so no Mac is needed.
 
+## Antes y después
+
+<p align="center"><img src="docs/antes-despues.webp" alt="La misma página en dos móviles: en el de la derecha desaparecen el anuncio, la fila de Shorts y su pestaña"></p>
+<p align="center"><sub>Una página de prueba con vídeos inventados y el filtro de la app funcionando de verdad.</sub></p>
+
 Es una app pequeña, con su icono y a pantalla completa, que abre la web de YouTube y la limpia antes de que arranque el reproductor. La compila GitHub, así que no te hace falta un Mac.
 
 ## Qué hace
@@ -35,6 +40,14 @@ Necesitas un PC con Windows, un cable y tu Apple ID.
 4. En el iPhone: **Ajustes → General → VPN y gestión de dispositivos** → tu Apple ID → **Confiar**.
 
 **3. Repítelo cada semana.** Con una cuenta gratuita, Apple hace caducar estas apps a los 7 días. [AltStore](https://altstore.io) la renueva sola por wifi mientras tengas el PC encendido.
+
+## Si algo falla
+
+- **La app ya no se abre.** Han pasado los 7 días: vuelve a instalarla con Sideloadly.
+- **Sideloadly rechaza tu contraseña.** Con verificación en dos pasos necesitas una contraseña específica de app.
+- **«No se ha podido instalar».** La cuenta gratuita solo admite tres apps de este tipo; quita una.
+- **Vuelve a salir algún anuncio.** YouTube habrá cambiado algo. Baja la última versión de [Actions](https://github.com/VortexJer/ytlimpio/actions) y, si sigue, abre un *issue*.
+- **«Desarrollador no fiable».** Falta el paso 4: confiar en tu Apple ID en Ajustes.
 
 ## Cambiarlo a tu gusto
 
