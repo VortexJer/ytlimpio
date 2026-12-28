@@ -1,79 +1,63 @@
-# YT Limpio
+<p align="center"><img src="docs/logo.svg" width="112" alt=""></p>
+<h1 align="center">YT Limpio</h1>
+<p align="center">YouTube en el iPhone, sin anuncios y sin Shorts.</p>
+<p align="center">
+  <a href="#instalar"><b>Instalar</b></a> ·
+  <a href="#qué-hace">Qué hace</a> ·
+  <a href="#cambiarlo-a-tu-gusto">Cambiarlo a tu gusto</a> ·
+  <a href="#lo-que-hay-que-saber">Lo que hay que saber</a>
+</p>
 
-YouTube en el iPhone **sin anuncios y sin Shorts**, con icono propio y a pantalla
-completa. Por dentro es una app mínima: un `WKWebView` cargando la web de
-YouTube con un script inyectado antes de que arranque el reproductor — el mismo
-truco que usa una extensión de navegador, que en iOS no se puede usar de otra
-forma.
+<p align="center"><img src="docs/cover.webp" alt="Un limpiacristales deja limpia la pantalla de un móvil y se lleva pegatinas y confeti"></p>
 
-No hace falta Mac: la app la compila GitHub en la nube.
+> **In English:** YouTube on the iPhone without ads or Shorts. A small app around the mobile site, built in the cloud by GitHub Actions, so no Mac is needed.
+
+Es una app pequeña, con su icono y a pantalla completa, que abre la web de YouTube y la limpia antes de que arranque el reproductor. La compila GitHub, así que no te hace falta un Mac.
 
 ## Qué hace
 
-- **Anuncios de vídeo**: las claves de anuncio (`adPlacements`, `adSlots`,
-  `playerAds`) se borran de los datos del reproductor antes de que los lea,
-  tanto en el primer vídeo como en los siguientes. Nunca se bloquea la petición:
-  eso deja el reproductor colgado.
-- **Shorts**: fuera las estanterías del inicio y de la búsqueda, y fuera el
-  botón de la barra inferior. Si abres un enlace de un Short, se convierte en un
-  vídeo normal, con sus controles y sin carrusel infinito.
-- **Anuncios que se cuelan** (los cosidos al vídeo): se pulsa «Saltar» en cuanto
-  aparece y, mientras tanto, se silencia y se acelera.
-- **El aviso de «usas un bloqueador»**: se retira y se reanuda el vídeo. No se
-  pulsa ninguno de sus botones — ni «permitir anuncios» ni «probar Premium»:
-  eso lo decides tú.
-- **Rastreadores** de terceros, por reglas de red (`bloqueo.json`).
+- **Quita los anuncios** de los vídeos antes de que el reproductor los vea. Si alguno se cuela, lo silencia, lo acelera y lo salta en cuanto se puede.
+- **Quita los Shorts** del inicio, de la búsqueda y de la barra de abajo. Si te mandan uno, se abre como un vídeo normal.
+- **Retira el aviso de «usas un bloqueador»** y sigue con el vídeo, sin pulsar nada en tu nombre.
+- **Bloquea rastreadores** de terceros.
 
-## Cómo instalarlo
+## Instalar
 
-### 1. Bajar la app ya compilada
+Necesitas un PC con Windows, un cable y tu Apple ID.
 
-En este repositorio, pestaña **Actions** → la última ejecución en verde →
-abajo del todo, **Artifacts** → `YTLimpio-ipa`. Se descarga un ZIP; ábrelo y
-saca el `YTLimpio.ipa`.
+**1. Descarga la app.** En la pestaña [Actions](https://github.com/VortexJer/ytlimpio/actions), abre la última ejecución en verde y baja `YTLimpio-ipa` de **Artifacts** (hay que haber iniciado sesión en GitHub). Dentro del ZIP está `YTLimpio.ipa`.
 
-### 2. Meterlo en el iPhone desde Windows
+**2. Pásala al iPhone.**
 
-1. Instala **[Sideloadly](https://sideloadly.io)** (gratis) y, si no lo tienes,
-   **Apple Devices** o iTunes, que es de donde salen los drivers del teléfono.
-2. Conecta el iPhone por cable y acepta **Confiar** en el teléfono.
-3. Abre Sideloadly, arrastra el `YTLimpio.ipa`, escribe tu **Apple ID** y dale
-   a *Start*. Te pedirá la contraseña; si tienes verificación en dos pasos,
-   genera una [contraseña específica de app](https://account.apple.com) en tu
-   cuenta de Apple y usa esa.
-4. En el iPhone: **Ajustes → General → VPN y gestión de dispositivos** → toca tu
-   Apple ID y dale a **Confiar**.
-5. Ya tienes el icono en la pantalla de inicio.
+1. Instala [Sideloadly](https://sideloadly.io) y, si no lo tienes, Apple Devices o iTunes.
+2. Conecta el iPhone y pulsa **Confiar** en el teléfono.
+3. Arrastra `YTLimpio.ipa` a Sideloadly, escribe tu Apple ID y pulsa **Start**. Si usas verificación en dos pasos, crea una [contraseña específica de app](https://account.apple.com).
+4. En el iPhone: **Ajustes → General → VPN y gestión de dispositivos** → tu Apple ID → **Confiar**.
 
-### 3. Lo que hay que saber
+**3. Repítelo cada semana.** Con una cuenta gratuita, Apple hace caducar estas apps a los 7 días. [AltStore](https://altstore.io) la renueva sola por wifi mientras tengas el PC encendido.
 
-Con una cuenta de Apple gratuita, una app instalada así **caduca a los 7 días**
-y hay que repetir el paso 2 (son dos minutos). Si te cansa, **AltStore** hace lo
-mismo y la renueva sola por wifi mientras el PC esté encendido. También hay un
-límite de 3 apps instaladas de esta forma a la vez.
+## Cambiarlo a tu gusto
 
-## Si quieres cambiar algo
+| Quieres… | Cambia |
+|---|---|
+| volver a ver los Shorts | `QUITAR_SHORTS = false` en `ytlimpio.user.js` |
+| la web de escritorio | `m.youtube.com` por `www.youtube.com` en `App/YouTubeViewController.swift` |
+| otro nombre | `CFBundleDisplayName` en `App/Info.plist` |
 
-- **Volver a ver los Shorts**: en `ytlimpio.user.js`, pon `QUITAR_SHORTS = false`.
-- **Que abra la web de escritorio**: cambia `m.youtube.com` por `www.youtube.com`
-  en `App/YouTubeViewController.swift`.
-- **Cambiar el nombre o el icono**: `CFBundleDisplayName` en `App/Info.plist` y
-  el PNG de `App/Assets.xcassets/AppIcon.appiconset/`.
+En tu propia copia (*fork*), cada cambio que subes compila una app nueva.
 
-Cualquier cambio que subas dispara una compilación nueva: vuelve al paso 1.
+**¿Prefieres no instalar nada?** `ytlimpio.user.js` funciona también en Safari, con la app gratuita Userscripts.
 
-## El mismo script, en Safari
+## Lo que hay que saber
 
-`ytlimpio.user.js` es JavaScript puro, sin nada específico de la app. Sirve tal
-cual como *userscript* en Safari con la app gratuita **Userscripts** de la App
-Store, por si algún día prefieres eso a instalar la app.
+- El sonido con la pantalla apagada funciona a veces: Apple no lo garantiza en este tipo de apps.
+- No descarga vídeos, y no hay versión para CarPlay ni Apple Watch.
+- Una cuenta gratuita de Apple admite tres apps instaladas así a la vez.
+- Quitar los anuncios va contra los términos de YouTube. Es decisión tuya.
 
-## Limitaciones honestas
+## Pruebas
 
-- El audio con la pantalla apagada funciona *a veces*: Apple no da garantías
-  para el audio de un WebView en segundo plano.
-- No descarga vídeos y no hay integración con CarPlay ni con el Apple Watch.
-- Va tan fluido como la web de YouTube en Safari, que es el mismo motor — pero
-  no es la app nativa.
-- Usar un cliente propio que quita los anuncios va contra los términos de
-  YouTube. Es tu decisión y tu cuenta.
+```bash
+node test_poda.js      # quitar anuncios de los datos
+node test_shorts.js    # quitar Shorts
+```
